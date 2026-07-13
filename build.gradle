@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+        resources {
+            srcDirs = ['src']
+            exclude '**/*.java'
+            exclude '**/*.class'
+        }
+    }
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+dependencies {
+    // Oracle JDBC Driver
+    implementation files('lib/ojdbc17.jar')
+}
+
+application {
+    mainClass = 'gui.MainApp'
+}
+
+tasks.named('run') {
+    standardInput = System.in
+}
